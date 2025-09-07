@@ -4,17 +4,20 @@
 
 import type { HexCoordinate } from '../utils/HexGrid';
 
-export enum UnitType {
-  INFANTRY = 'infantry',      // 步兵
-  ARMORED = 'armored',        // 装甲兵
-  ANTI_VEHICLE = 'anti_vehicle', // 反载具兵
-  ARTILLERY = 'artillery'     // 炮兵
-}
+export const UnitType = {
+  INFANTRY: 'infantry',      // 步兵
+  ARMORED: 'armored',        // 装甲兵
+  ANTI_VEHICLE: 'anti_vehicle', // 反载具兵
+  ARTILLERY: 'artillery'     // 炮兵
+} as const;
 
-export enum Player {
-  PLAYER_1 = 1,
-  PLAYER_2 = 2
-}
+export const Player = {
+  PLAYER_1: 1,
+  PLAYER_2: 2
+} as const;
+
+export type UnitType = typeof UnitType[keyof typeof UnitType];
+export type Player = typeof Player[keyof typeof Player];
 
 export interface UnitStats {
   hp: number;        // 生命值

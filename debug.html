@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六边形战棋游戏 - 调试版</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        #root {
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        .debug-info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-info">
+        <div>调试信息：</div>
+        <div id="debug-log">等待游戏启动...</div>
+    </div>
+    <div id="root"></div>
+    
+    <script>
+        // 调试日志
+        const debugLog = document.getElementById('debug-log');
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            debugLog.innerHTML += args.join(' ') + '<br>';
+        };
+        
+        // 错误处理
+        window.addEventListener('error', function(e) {
+            console.log('错误:', e.message);
+        });
+        
+        console.log('页面加载完成');
+    </script>
+    
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
